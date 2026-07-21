@@ -1,0 +1,12 @@
+## Proposal
+
+* In my project, I want to explore the roster construction of sports teams, 
+primarily baseball and football teams, and how they relate to winning. One of 
+the main questions I want to answer is: how much does spending equate to winning
+in sports? I think this would be most interesting when posed as question for 
+baseball, since there is no hard salary cap. Along with team expenditures, I 
+would also like to look at draft history, international signings (both amateur
+and free agent), and trades, and if there is some sort of optimal combination of 
+all of them. I will look to get my data from various sources such as 
+Baseball Reference, Football Reference, PFF, Spotrac, and other similar sports 
+data sources.

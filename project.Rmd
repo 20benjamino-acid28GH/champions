@@ -1,0 +1,455 @@
+---
+title: |
+  <center>"Breaking Down Champions: How Did They Win?"</center>
+subtitle: |
+  <center>"An Analysis of Baseball Rosters"</center>
+author: "Benjamin Nededog"
+date: "`r format(Sys.Date(), '%B %e, %Y')`"
+output: html_document
+---
+
+## Introduction
+Sports are one of the most entertaining things the world has to offer. The
+thrill of competing and winning against the best opponents each respective
+sport has to offer is a dream of many. It is the dream of the fans of that
+team who show up to support them every game, the players of that team who have
+worked their entire lives to play the game they love at the highest level, and 
+the executives and decision-makers at every level of the organization who stress
+around the clock about how they can make their product on the field as best as
+possible. With such a demand for winning, it begs the question: Is there a 
+common formula or strategy that gives you the best chance at a championship? The
+goal of this analysis is to examine some of the most recent champions of
+baseball and see if there is any common factor between
+them in terms of their roster construction, and if these common factors actually
+contribute to winning.
+
+### The Process
+To examine the roster construction of teams in this analysis, I will be looking
+at where teams get their players from (Free Agency, Trades, Amatuer Drafts) and
+also the types of players they tend to roster. 
+
+## Winning in Baseball
+There is a lot of conversation about market advantage in terms of its
+contribution to a team's success in sports, and this is especially the case in
+baseball. This is because there is no hard salary cap in baseball, to the point
+where among all of the major sports in the United States and Canada, baseball
+is considered the biggest example of a "free market." Teams can, to an extent,
+spend however much they want on their payroll, which is in turn tied to the
+wealthiness of a team's owner and their willingness to spend big money. This
+concept has been a topic of major debate among baseball fans, as many feel
+the competitive balance between big and small markets has become unacceptably
+uneven. But does spending alone really contribute to consistent winning?
+
+### Market Advantage Visualized
+The map below shows some of the biggest cities in the United States. Taking into
+account their metropolitan areas and their respective populations, these cities
+make up a sizeable proportion of the United States's population. Of course, that
+means that these are big markets that are well-suited for anything business,
+and sports are no stranger to this. Of the 16 unique champions listed below in 
+the count plot, 11 of them reside in these big markets. With more people comes
+more revenue, and these teams typically have significantly more to spend than
+a lot of other franchises. The top three to four markets are even in a league of
+their own, with Los Angeles, New York, Chicago, and Houston having far and away
+the most resources at their disposal to invest in their team. But does the fact
+that these teams reside in big markets give them that much more of a competitive
+advantage than the rest of the league?
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+library(ggplot2)
+library(ggrepel)
+
+
+big_markets <- data.frame(
+  city = c("New York", "Los Angeles", "Chicago", "Houston", "Phoenix", 
+           "Philadelphia", "San Diego", "Dallas", "San Francisco", "Boston"),
+  lat = c(40.7128, 34.0522, 41.8781, 29.7604, 33.4484, 
+          39.9526, 32.7157, 32.7767, 37.7749, 42.3601),
+  long = c(-74.0060, -118.2437, -87.6298, -95.3698, -112.0740, 
+           -75.1652, -117.1611, -96.7970, -122.4194, -71.0589))
+
+ggplot() +
+  geom_polygon(data = map_data("state"), aes(x = long, y = lat, group = group), 
+               fill = "floralwhite", color = "grey80") +
+  # Add points for big market cities
+  geom_point(data = big_markets, aes(x = long, y = lat), color = "darkblue", size = 3) +
+  # Add labels that don't overlap
+  geom_text_repel(data = big_markets, aes(x = long, y = lat, label = city), 
+                  size = 4, fontface = "bold", box.padding = 0.5) +
+  coord_map(projection = "bonne", lat0 = 35) + 
+  theme_void() +
+  labs(title = "MLB Big Market Cities",
+       caption = "Figure 1")
+```
+
+The count plot below shows all of the unique champions and the amount of times
+they won. In the past 26 world series, there have been 16 unique champions, and
+6 teams have won multiple. This comes out to about 0.62 unique champions per
+year if you just divide the unique champions by world series occurrences. 
+Obviously, this is not a great metric at all, but you can kind of guess from it
+that the parity in the league is alright. But what if we try a simple regression?
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+library(dplyr)
+library(ggplot2)
+library(tidyverse)
+library(rvest)
+library(knitr)
+
+# read in WS champions table from Baseball Reference
+champions <- read.csv("champions.csv", skip = 4, header = TRUE)
+
+# modify the Year column so that it is numeric and has no random text
+champions$Year = as.numeric(gsub("\\D", "", champions$Year))
+
+# filter champions so its only those since 2000, rename columns for better
+# reading, and make a WS.Winner column based on AL.Wins and NL.Wins
+champions2k <- champions %>% filter((Year >= 2000) & (Year <= 2025)) %>%
+  rename(AL.Wins = Wins, NL.Wins = Wins.1) %>%
+  mutate(WS.Winner = (ifelse(NL.Wins > AL.Wins, NL.Winner, AL.Winner) ))
+
+winners <- champions2k %>% count(WS.Winner)
+
+
+ggplot(winners, aes(WS.Winner, n, fill = n)) +
+  geom_col() +
+  xlab("Team") +
+  ylab("Championships") +
+  labs(caption = "Figure 2: Unique Champions and Championships Won") + 
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+### A Simple Statistical Analysis
+
+Based on the extremely simple line plot and regression below, it is clear that
+payroll alone has a very weak relationship with winning the World Series. This
+is futher suggested by the subsequent table, where there is a lot of variation
+in where each champion's payroll ranked among all thirty teams in that given
+season. For clarification, as we go forward in this analysis, the goal is not
+to find the best possible model to explain why these teams won the World Series.
+I want to zoom in on the roster construction of these teams and see if there
+are any glaring similarities between them. 
+
+Now, what teams have valued in their
+players has been shifting over the past twenty-six years. At the same time,
+revenues have increased drastically from 2000 to 2025, so teams have gotten
+increasingly more money to spend. Addtionally, the strategy of spending has
+changed as well. Therefore, I would like to focus on smaller periods of time in
+order to observe these roster constructions in similar league environments. To
+start, let's look at the past five champions (2021-2025).
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+payrolls <- data_frame(Year = champions2k$Year, Team = champions2k$WS.Winner, 
+                       Payroll = c(350024106, 266640208, 251332754,
+                                  183791796, 152753755, 124917397,
+                                  172321791, 227398860, 138344211,
+                                  186772494, 126391174, 160336782,
+                                  170734264, 137043205, 118919465,
+                                  97828833, 201449289, 98269880,
+                                  143026214, 88891371, 75228000,
+                                  125208542, 49050000, 61721667,
+                                  81206513, 92538260),
+                      rank = c(1, 8, 9, 11, 13, 2, 7, 1, 18, 14, 16, 7, 4, 8, 
+                               11, 10, 1, 12, 2, 11, 13, 2, 25, 15, 8, 1))
+
+comb <- left_join(champions2k, payrolls, by = join_by(Year)) %>% 
+  select(-Team, -Series.MVP)
+
+avgPayrolls <- comb %>% group_by(WS.Winner) %>%
+  summarize(avg.Pyrl = mean(Payroll))
+
+comb2 <- left_join(winners, avgPayrolls, by = join_by(WS.Winner))
+
+
+ggplot(comb2, aes(x = avg.Pyrl, y = n)) +
+  geom_line() +
+  xlab("Average Payroll") +
+  ylab("Championships") +
+  labs(caption = "Figure 3: A Simple Regression of Championships on Avg. Payroll")
+payrolllm <- lm(n ~ avg.Pyrl, comb2)
+summary(payrolllm)
+#comb <- comb %>% mutate(RSWPcnt = c(.574, .605, .556, .654, .547, .717, .574, 
+#                                    .667, .623, .640, .586, .543))
+
+
+knitr::kable(payrolls, align = 'c', 
+             caption = "Figure 4: Champions' Payrolls and Where Their Payrolls Rank")
+
+```
+
+### The Past Five Champions
+We can see from the past five champions, playoff roster construction seems to be 
+very similar. Free agents always take up the most roster space out of the three 
+acquisitions, with trades being a close second and amateur draftees being a
+significantly distant third. This makes sense, since free agents are the easiest
+type of player to acquire. The only thing that needs to happen is for a team to
+pay the player, and for the player to perform adequately enough where they can
+make a playoff roster spot (barring any injury, of course). Traded players are
+also very common, but a close second. Typically, teams have less traded-for 
+players on their roster to start the season. But baseball has a very active
+trade deadline compared to other sports, and a lot of teams acquire supplemental
+pieces to help them with their postseason push. And finally, amateur draftees
+are a distant third because they are the most volatile of the three methods.
+Developing a player from high school or college is simply much more difficult
+than acquiring players in the majors that have already proven themselves. 
+Therefore, keeping drafted players all the way through eventual playoff pushes
+are typically much rarer. More often than not, these prospects are used as
+assets to acquire already proven players rather than keeping and developing
+them.
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+comb2125 <- comb %>% select(Year, WS.Winner) %>% 
+  filter(Year >= 2021)
+
+rosters <- read_csv("rosters.csv")
+
+comb2125 <- left_join(comb2125, rosters, by = join_by(Year, WS.Winner == Team))
+
+combLong <- comb2125 %>% pivot_longer(cols = c(Free.Agents, Trades, Amateur.Draft),
+                                      names_to = "Method",
+                                      values_to = "Count")
+methodPie <- ggplot(combLong, aes(x = "", y = Count, fill = Method)) +
+    geom_col(position = "fill") +
+    coord_polar(theta = "y") + 
+  facet_wrap(vars(Year, WS.Winner)) + 
+  geom_text(aes(label = Count), 
+            position = position_fill(vjust = 0.5), 
+            color = "white", 
+            size = 4) +
+  theme_void() +
+  labs(title = "Roster Construction by Year",
+       caption = "Figure 5: Playoff Rosters Divided by Acquisition Method",
+       fill = "Acquisition Method") +
+  theme(legend.position = "bottom")
+methodPie
+```
+
+### What Do They Have in Common?
+
+Now, among these acquired players, does every team have a common type of player
+between them? Let's take a quick look:
+
+Figure 5 shows all of the past five champions' top five players in the regular season
+by WAR. Some Dodgers players (and Freddie Freeman) have two columns because they
+have participated in two World Series victories. One thing that all of these 
+championship teams have in common is that they each had a player that had a 
+minimum of 6.0 WAR accumulated during the regular season. Players that 
+accumulate this much WAR in one season are typically your superstars; a top ten 
+to fifteen player in the league for that given season. 
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+library(dplyr)
+library(ggplot2)
+bravesbat <- read.csv("bravesbats.csv", skip = 4)
+bravesbat$Player = as.character(gsub("[*#]", "", bravesbat$Player))
+bravesbats <- bravesbat %>% select(Player, WAR, OPS, OPS.) %>% arrange(desc(WAR),
+                                                                      desc(OPS))
+bravesbats <- bravesbats[-c(1, 2),]  %>% head(n = 5)
+
+
+astbat <- read.csv("astrosbats.csv", skip = 4)
+astbat$Player = as.character(gsub("[*#]", "", astbat$Player))
+astbats <- astbat %>% select(Player, WAR, OPS, OPS.) %>% arrange(desc(WAR), 
+                                                                desc(OPS))
+astbats <- astbats[-1,] %>% head(n = 5)
+
+
+rangbat <- read.csv("rangersbats.csv", skip = 4)
+rangbat$Player = as.character(gsub("[*#]", "", rangbat$Player))
+rangbats <- rangbat %>% select(Player, WAR, OPS, OPS.) %>% arrange(desc(WAR),
+                                                                  desc(OPS))
+rangbats <- rangbats[-1,] %>% head(n = 5)
+
+
+dodg24bat <- read.csv("dodg24bats.csv", skip = 4)
+dodg24bat$Player = as.character(gsub("[*#]", "", dodg24bat$Player))
+dodg24bats <- dodg24bat %>% select(Player, WAR, OPS, OPS.) %>% arrange(desc(WAR),
+                                                                      desc(OPS))
+dodg24bats <- dodg24bats[-1,] %>% head(n = 5)
+
+
+dodg25bat <- read.csv("dodg25bats.csv", skip = 4)
+dodg25bat$Player = as.character(gsub("[*#]", "", dodg25bat$Player))
+dodg25bats <- dodg25bat %>% select(Player, WAR, OPS, OPS.) %>% arrange(desc(WAR),
+                                                                      desc(OPS))
+dodg25bats <- dodg25bats[-1,] %>% head(n = 5)
+
+
+astbats$Team <- "Astros"
+bravesbats$Team <- "Braves"
+rangbats$Team <- "Rangers"
+dodg24bats$Team <- "Dodgers (2024)"
+dodg25bats$Team <- "Dodgers (2025)"
+combined_bat <- rbind(astbats, bravesbats, rangbats, dodg24bats, dodg25bats)
+
+ggplot(combined_bat, aes(x = reorder(Player, WAR), y = WAR, fill = Team)) +
+  geom_col(position = "dodge") + # This puts the bars next to each other
+  coord_flip() +
+  scale_fill_manual(values = c("Astros" = "darkorange", "Braves" = "darkred",
+                               "Rangers" = "red", "Dodgers (2024)" = "lightblue",
+                               "Dodgers (2025)" = "blue")) +
+  labs(title = "Player WAR Comparison: Astros vs Braves",
+       x = "Player",
+       y = "WAR",
+       caption = "Figure 6: Teams' Top 5 Regular Season Players by WAR") +
+  theme_minimal()
+
+```
+
+Zooming in on the top players by WAR for each winning team, we get a sense of
+the archetype of a player that every team needs (or at least desperately wants)
+to achieve success. This archetype is a player of high power. The SLG on each of
+these players is top-of-the-line. Their average OPS is in the 900s! It is clear
+that having this type of a player on your roster is a big contributor in making
+a run in the playoffs. But once the team gets there, are they really the main
+reason that they were able to win it all?
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+library(dplyr)
+library(ggplot2)
+
+shohei25 <- dodg25bat %>% filter(Player == "Shohei Ohtani") %>% 
+  select(Player, WAR, PA, R, H, X2B, X3B, HR, RBI, SB, BB, SO, BA, OBP, SLG, OPS, OPS.)
+shohei24 <- dodg24bat %>% filter(Player == "Shohei Ohtani") %>%
+  select(Player, WAR, PA, R, H, X2B, X3B, HR, RBI, SB, BB, SO, BA, OBP, SLG, OPS, OPS.)
+semien <- rangbat %>% filter(Player == "Marcus Semien") %>%
+  select(Player, WAR, PA, R, H, X2B, X3B, HR, RBI, SB, BB, SO, BA, OBP, SLG, OPS, OPS.)
+alvarez <- astbat %>% filter(Player == "Yordan Alvarez") %>%
+  select(Player, WAR, PA, R, H, X2B, X3B, HR, RBI, SB, BB, SO, BA, OBP, SLG, OPS, OPS.)
+riley <- bravesbat %>% filter(Player == "Austin Riley") %>%
+  select(Player, WAR, PA, R, H, X2B, X3B, HR, RBI, SB, BB, SO, BA, OBP, SLG, OPS, OPS.)
+topPlayers <- rbind(shohei25, shohei24, semien, alvarez, riley)
+
+knitr::kable(topPlayers, align = 'c',
+             caption = 
+               "Figure 7: Last Five Champions' Regular Season WAR Leaders and their Expanded Stats")
+
+averages <- sapply(topPlayers[, c("WAR", "PA", "R", "H", "X2B", "X3B", "HR", "RBI", 
+                                  "SB", "BB", "SO", "BA", "OBP", "SLG", "OPS", "OPS.")], mean)
+avgsdt <- as.data.frame(t(averages))
+knitr::kable(avgsdt, align = 'c',
+             caption = "Figure 8: Total Averages of the Regular Season WAR Leaders")
+```
+
+If we compare these stars' regular season OPS numbers with their respective
+postseason OPS, we observe in every year but 2025 a significant decrease in
+production once they get to the playoffs. This is not surprising, as in the
+playoffs these players face premium competition every single game. Seeing that
+we see such a decrease in production for even the stars of the game during the
+postseason, it is safe to assume that the same downturn hits your more average
+player as well, and therefore these stars are still performing well above
+average in the grand scheme of things. In an environment where runs are harder
+to come by, every on-base event, no matter how small, is important. 
+
+However, these numbers still suggest that while productive, they may not have exactly
+been needle-movers when they were needed most. And while this fall back to
+lukewarm production is normal, there are those that rise to the occasion and
+play above expectations. In the case of the 2021 Atlanta Braves, Freddie Freman
+was a constant in their run to a championship, but their two other biggest
+contributors came unexpectedly from Eddie Rosario and Jorge Soler. Both of them
+acquired at the trade deadline, and both of them crucial on their quest for the
+World Series championship. Eddie Rosario won NLCS MVP and finished with an OPS
+of 1.073, the highest on the team. Jorge Soler provided a power boost in the 
+World Series, winning him the MVP there. This goes to show that in case of the
+absence of star production, it is important to look for players with the means
+to break out at any given moment.
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+library(dplyr)
+library(ggplot2)
+library(tidyverse)
+
+sn25 <- shohei25 %>% select(Player, OPS)
+sn24 <- shohei24 %>% select(Player, OPS)
+sen <- semien %>% select(Player, OPS)
+an <- alvarez %>% select(Player, OPS)
+rn <- riley %>% select(Player, OPS)
+
+regsznOPS <- rbind(sn25, sn24, sen, an, rn) %>%
+  mutate(Year = c(2025, 2024, 2023, 2022, 2021),
+         Season = "Reg")
+
+dodg25bp <- read.csv("dodg25bp.csv", skip = 4)
+dodg25bp$Player = as.character(gsub("[*#]", "", dodg25bp$Player))
+sho25bp <- dodg25bp %>% filter(Player == "Shohei Ohtani") %>%
+  select(Player, OPS)
+
+dodg24bp <- read.csv("dodg24bp.csv", skip = 4)
+dodg24bp$Player = as.character(gsub("[*#]", "", dodg24bp$Player))
+sho24bp <- dodg24bp %>% filter(Player == "Shohei Ohtani") %>%
+  select(Player, OPS)
+
+rangbp <- read.csv("rangbp.csv", skip = 4)
+rangbp$Player = as.character(gsub("[*#]", "", rangbp$Player))
+sembp <- rangbp %>% filter(Player == "Marcus Semien") %>%
+  select(Player, OPS)
+
+astbp <- read.csv("astbp.csv", skip = 4)
+astbp$Player = as.character(gsub("[*#]", "", astbp$Player))
+alvbp <- astbp %>% filter(Player == "Yordan Alvarez") %>%
+  select(Player, OPS)
+
+bravesbp <- read.csv("bravesbp.csv", skip = 4)
+bravesbp$Player = as.character(gsub("[*#]", "", bravesbp$Player))
+rileybp <- bravesbp %>% filter(Player == "Austin Riley") %>%
+  select(Player, OPS)
+
+pstsznOPS <- rbind(sho25bp, sho24bp, sembp, alvbp, rileybp) %>%
+  mutate(Year = c(2025, 2024, 2023, 2022, 2021),
+         Season = "Post")
+
+compOPS <- left_join(regsznOPS, pstsznOPS, by = join_by(Year, Player), 
+                     suffix = c("_Reg", "_Post"))
+compOPSlong <- pivot_longer(compOPS, cols = c(OPS_Reg, OPS_Post))
+
+# Create a unique ID for the Y-axis (Player + Year)
+compOPS$Label <- paste(compOPS$Player, compOPS$Year)
+compOPS$Label <- reorder(compOPS$Label, -compOPS$Year)
+
+
+ggplot(compOPS) +
+  geom_segment(aes(x = 1, xend = 2, y = OPS_Reg, yend = OPS_Post), 
+               color = "grey70", size = 1) +
+  geom_point(aes(x = 1, y = OPS_Reg), color = "forestgreen", size = 4) +
+  geom_point(aes(x = 2, y = OPS_Post), color = "maroon", size = 4) +
+  scale_x_continuous(breaks = c(1, 2), labels = c("Regular Season", "Postseason")) +
+  facet_wrap(~ Label) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
+  labs(title = "Regular Season OPS vs. Postseason OPS",
+       caption = "Figure 9",
+       y = "OPS",
+       x = "")
+```
+
+# Conclusion
+Baseball is a very complex sport, and likewise winning in it is no simple task
+either. While many baseball fans are growing uncomfortable with the state of
+modern-day baseball, significant evidence does not yet seem to exist pinning
+competing for championships solely to how much money a team spends on their
+players. Spending no doubt contributes to the success of a baseball team, and
+its ability to sustain that success. But even the teams that have reached the
+peak of the sport have histories of savvy trades and lucky draft picks that have
+been just as crucial, if not more, to their success in the postseason. There are
+many ways to achieve success in this sport, and no golden formula has been found
+that allows a team to become a true hegemon. Admittedly, this is a very basic
+and incomplete study on the reasons of why baseball is the way it is. In the
+future I would like to go more in depth on the postseason performances of the
+entire team. I would also like to explore more years and different eras of
+baseball, and compare them to each other to try and spot the differences between
+these eras and come to conclusions on how the sport has changed over time. 
+Furthermore, I would love to compare the differences between different sports,
+and see if they operate similarly to one another in regards to roster
+construction and winning. In future iterations of this analysis I will aim to do 
+just that. 
+
+As it stands now, however, I can conclude that competition in baseball is alive
+and it is arguably better than it has ever been. Sure, there are dynasties, but
+we are long removed from the days of the Yankees rule over the league. The game
+has grown in so many facets, and I think fans should take more time to appreciate
+the great entertainment that is being provided on the diamond for 180 or so days
+during the summer months. 
+
+
+## References
+* “Error messaging help and some code improvements” prompt. Gemini, 2.0 Flash version, Google, 15 May 2026, gemini.google.com/app.
+* “MLB Stats, Scores, History, & Records.” Baseball Reference, www.baseball-reference.com/. Accessed 8 May 2026. 
+* Orinick, Steve. “MLB Team Payrolls.” Steve O’s Baseball Umpire Resources, www.stevetheump.com/Payrolls.htm. Accessed 8 May 2026. 
+* Spotrac. “Sports Contracts, Salaries, Caps, Bonuses, & Transactions.” Spotrac, www.spotrac.com/. Accessed 8 May 2026. 
+

@@ -1,0 +1,39 @@
+--- When using SR data, please cite us and provide a link and/or a mention.
+
+
+ 
+Rk,Player,Age,G,PA,AB,R,H,2B,3B,HR,RBI,SB,CS,BB,SO,BA,OBP,SLG,OPS,TB,GIDP,HBP,SH,SF,IBB,Pos,Awards,Player-additional
+1,Shohei Ohtani*,29,16,76,61,14,14,1,0,3,10,0,2,13,22,.230,.373,.393,.767,24,0,1,0,0,0,*D,,ohtansh01
+2,Mookie Betts,31,16,75,62,14,18,5,0,4,16,2,0,11,10,.290,.387,.565,.951,35,1,0,0,2,3,*9,,bettsmo01
+3,Teoscar Hernández,31,16,71,60,8,15,1,0,3,12,1,0,10,15,.250,.352,.417,.769,25,0,0,0,1,0,*7,,hernate01
+4,Max Muncy*,33,16,67,49,8,8,1,0,3,5,2,0,15,20,.163,.388,.367,.755,18,1,3,0,0,0,*5/3,,muncyma01
+5,Tommy Edman#,29,16,67,61,12,20,5,0,2,13,5,0,3,10,.328,.354,.508,.862,31,1,0,2,1,0,*6/8,NLCS MVP,edmanto01
+6,Will Smith,29,16,65,56,9,8,1,0,3,8,1,0,8,9,.143,.246,.321,.568,18,1,0,0,1,0,*2,,smithwi05
+7,Kiké Hernández,32,14,57,51,11,15,0,1,2,6,0,1,4,11,.294,.357,.451,.808,23,1,1,1,0,0,/854,,hernaen02
+8,Freddie Freeman*,34,13,55,52,6,13,0,1,4,13,1,0,3,7,.250,.291,.519,.810,27,0,0,0,0,0,*3,WS MVP,freemfr01
+9,Gavin Lux*,26,12,43,34,5,6,1,0,1,4,1,0,5,6,.176,.286,.294,.580,10,0,1,1,2,0,*4/H,,luxga01
+10,Andy Pages,23,8,20,19,3,4,0,0,2,4,0,0,0,6,.211,.250,.526,.776,10,0,1,0,0,0,*/87H,,pagesan01
+11,Chris Taylor,33,13,16,13,3,3,0,0,0,0,1,0,2,5,.231,.333,.231,.564,3,0,0,1,0,0,/74H58,,tayloch03
+12,Miguel Rojas,35,4,11,11,0,2,0,0,0,0,0,0,0,1,.182,.182,.182,.364,2,0,0,0,0,0,/6,,rojasmi02
+13,Kevin Kiermaier*,34,4,2,2,2,0,0,0,0,0,0,0,0,1,.000,.000,.000,.000,0,0,0,0,0,0,/8H,,kiermke01
+14,Evan Phillips,29,5,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,phillev01
+15,Daniel Hudson,37,7,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,hudsoda01
+16,Blake Treinen,36,9,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,treinbl01
+17,Alex Vesia*,28,7,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/*1,,vesiaal01
+18,Yoshinobu Yamamoto,25,4,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,yamamyo01
+19,Michael Kopech,28,10,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,1,,kopecmi01
+20,Landon Knack*,26,3,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,knackla01
+21,Anthony Banda*,30,10,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,1,,bandaan01
+22,Brent Honeywell Jr.,29,3,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,honeybr01
+23,Edgardo Henriquez,22,3,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,henried01
+24,Michael Grove,27,1,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,grovemi01
+25,Brusdar Graterol,25,3,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,gratebr01
+26,Jack Flaherty,28,5,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,flaheja01
+27,Ben Casparius,25,4,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,caspabe01
+28,Walker Buehler,29,4,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,buehlwa01
+29,Ryan Brasier,36,8,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,brasiry01
+30,Austin Barnes,34,1,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,,0,0,,,/2,,barneau01
+,Team Totals,,16,625,531,95,126,15,2,27,91,14,3,74,123,.237,.334,.426,.760,226,5,7,5,7,3,,,-9999
+
+
+Provided by <a href="https://www.sports-reference.com/sharing.html?utm_source=direct&utm_medium=Share&utm_campaign=ShareTool">Baseball-Reference.com</a>: <a href="https://www.baseball-reference.com/teams/LAD/2024.shtml?sr&utm_source=direct&utm_medium=Share&utm_campaign=ShareTool#players_standard_batting_post">View Original Table</a><br>Generated 5/8/2026.

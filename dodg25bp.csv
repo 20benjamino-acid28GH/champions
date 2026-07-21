@@ -1,0 +1,37 @@
+--- When using SR data, please cite us and provide a link and/or a mention.
+
+
+ 
+Rk,Player,Age,G,PA,AB,R,H,2B,3B,HR,RBI,SB,CS,BB,SO,BA,OBP,SLG,OPS,TB,GIDP,HBP,SH,SF,IBB,Pos,Awards,Player-additional
+1,Shohei Ohtani*,30,17,84,68,13,18,3,1,8,14,1,1,16,23,.265,.405,.691,1.096,47,0,0,0,0,9,*D/1,NLCS MVP,ohtansh01
+2,Mookie Betts,32,17,81,70,4,16,4,1,0,8,0,0,10,9,.229,.333,.314,.648,22,2,1,0,0,1,*6,,bettsmo01
+3,Freddie Freeman*,35,17,80,68,7,15,5,0,2,3,1,0,10,16,.221,.338,.382,.720,26,1,2,0,0,2,*3,,freemfr01
+4,Teoscar Hernández,32,17,76,70,8,18,1,0,5,13,0,0,5,21,.257,.303,.486,.788,34,1,0,0,1,0,*9,,hernate01
+5,Kiké Hernández,33,17,69,64,9,16,4,0,1,7,0,0,4,24,.250,.290,.359,.649,23,0,0,0,1,0,*7/58,,hernaen02
+6,Max Muncy*,34,17,68,56,8,12,2,0,3,3,0,0,11,17,.214,.353,.411,.764,23,2,1,0,0,1,*5/H,,muncyma01
+7,Tommy Edman#,30,16,67,63,5,14,3,0,2,8,0,0,3,18,.222,.254,.365,.619,23,1,0,0,1,0,*4/8,,edmanto01
+8,Will Smith,30,15,66,58,8,16,2,0,2,8,0,0,6,18,.276,.364,.414,.777,24,2,2,0,0,2,*2/H,,smithwi05
+9,Andy Pages,24,16,55,51,2,4,1,0,0,1,0,0,0,11,.078,.113,.098,.211,5,0,2,2,0,0,*89/7,,pagesan01
+10,Miguel Rojas,36,8,20,18,3,5,0,0,1,2,0,0,0,2,.278,.316,.444,.760,8,0,1,1,0,0,/4H5,,rojasmi02
+11,Alex Call,30,7,15,11,1,4,0,0,0,0,0,0,3,2,.364,.533,.364,.897,4,0,1,0,0,0,/7H9,,callal02
+12,Ben Rortvedt*,27,4,10,7,2,3,1,0,0,1,0,0,0,3,.429,.500,.571,1.071,4,0,1,2,0,0,/2,,rortvbe01
+13,Dalton Rushing*,24,1,1,1,0,0,0,0,0,0,0,0,0,1,.000,.000,.000,.000,0,0,0,0,0,0,/H,,rushida01
+14,Yoshinobu Yamamoto,26,6,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,WS MVP,yamamyo01
+15,Justin Wrobleski*,24,4,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,wroblju01
+16,Alex Vesia*,29,7,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/*1,,vesiaal01
+17,Blake Treinen,37,10,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,1,,treinbl01
+18,Blake Snell*,32,6,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,snellbl01
+19,Emmet Sheehan,25,6,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,sheehem01
+20,Roki Sasaki,23,9,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,sasakro01
+21,Anthony Banda*,31,7,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,bandaan01
+22,Will Klein,25,2,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,kleinwi01
+23,Hyeseong Kim*,26,2,0,0,1,0,0,0,0,0,0,0,0,0,,,,,0,,0,0,,0,/4H,,kimhy02
+24,Clayton Kershaw*,37,2,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,kershcl01
+25,Justin Dean,28,13,0,0,1,0,0,0,0,0,1,0,0,0,,,,,0,,0,0,,0,*8/H,,deanju01
+26,Jack Dreyer,26,4,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,dreyeja01
+27,Edgardo Henriquez,23,3,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,henried01
+28,Tyler Glasnow*,31,6,0,0,0,0,0,0,0,0,0,0,0,0,,,,,0,0,0,0,0,0,/1,,glasnty01
+,Team Totals,,17,692,605,72,141,26,2,24,68,3,1,68,165,.233,.320,.402,.722,243,9,11,5,3,15,,,-9999
+
+
+Provided by <a href="https://www.sports-reference.com/sharing.html?utm_source=direct&utm_medium=Share&utm_campaign=ShareTool">Baseball-Reference.com</a>: <a href="https://www.baseball-reference.com/teams/LAD/2025.shtml?sr&utm_source=direct&utm_medium=Share&utm_campaign=ShareTool#players_standard_batting_post">View Original Table</a><br>Generated 5/8/2026. 
